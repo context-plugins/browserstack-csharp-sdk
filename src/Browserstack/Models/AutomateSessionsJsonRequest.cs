@@ -8,7 +8,7 @@ public record AutomateSessionsJsonRequest
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("status")]
-    public Status1? Status { get; init; }
+    public StatusBrowserStackAutomateRestSessionsApi? Status { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("reason")]

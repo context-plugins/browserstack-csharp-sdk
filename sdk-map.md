@@ -148,7 +148,7 @@ Each links to a sub-page with one row per operation: signature, the request reco
 
 | Group | Count | Directory (file = `<TypeName>.cs`) |
 | --- | --- | --- |
-| Records (plain `record` data models) | 10 | `src/Browserstack/Models/` |
+| Records (plain `record` data models) | 11 | `src/Browserstack/Models/` |
 | Enums (`OpenStringEnum<T>` / `OpenIntEnum<T>`) — C# member names + wire values | 2 | `src/Browserstack/Models/Enums/` |
 | Request records (one per operation that takes input; never serialized) | 14 | `src/Browserstack/Requests/` — a controller's records sit in a folder named after it (an operation with several tags is filed under the first tag it declares) |
 
@@ -181,9 +181,9 @@ A required credential you never configured fails the call with `AuthSchemeExcept
 
 **Environments.** `options.Environment` selects the target environment (`src/Browserstack/Servers/ServerEnvironment.cs`):
 
-| Environment | Value | Hosting |
-| --- | --- | --- |
-| `ServerEnvironment.Production` *(default)* | `production` | BrowserStack Automate API base URL |
+| Environment | Hosting |
+| --- | --- |
+| `ServerEnvironment.Production` *(default)* | BrowserStack Automate API base URL |
 
 **1 server group.** Base-URL templates and override points (`options.Server.…`):
 

@@ -32,7 +32,7 @@ public sealed class Sessions
     }
 
     /// <summary>
-    /// deleteSession
+    /// Delete session
     /// </summary>
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
@@ -56,7 +56,7 @@ public sealed class Sessions
             cancellationToken);
 
     /// <summary>
-    /// getSession
+    /// Get session details
     /// </summary>
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
@@ -80,7 +80,7 @@ public sealed class Sessions
             cancellationToken);
 
     /// <summary>
-    /// getSessionConsoleLogs
+    /// Download console logs
     /// </summary>
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
@@ -104,7 +104,7 @@ public sealed class Sessions
             cancellationToken);
 
     /// <summary>
-    /// getSessionLogs
+    /// Download Selenium logs
     /// </summary>
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
@@ -128,7 +128,7 @@ public sealed class Sessions
             cancellationToken);
 
     /// <summary>
-    /// getSessionNetworkLogs
+    /// Download network logs (HAR)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
@@ -152,7 +152,7 @@ public sealed class Sessions
             cancellationToken);
 
     /// <summary>
-    /// listBuildSessions
+    /// List sessions in a build
     /// </summary>
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
@@ -176,7 +176,7 @@ public sealed class Sessions
             cancellationToken);
 
     /// <summary>
-    /// updateSession
+    /// Update session status / metadata
     /// </summary>
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>

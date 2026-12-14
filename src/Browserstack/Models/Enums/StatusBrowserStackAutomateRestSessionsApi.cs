@@ -4,16 +4,16 @@ using Browserstack.Core.Enum;
 
 namespace Browserstack.Models.Enums;
 
-[JsonConverter(typeof(StringEnumConverter<Status1>))]
-public sealed class Status1 : OpenStringEnum<Status1>
+[JsonConverter(typeof(StringEnumConverter<StatusBrowserStackAutomateRestSessionsApi>))]
+public sealed class StatusBrowserStackAutomateRestSessionsApi : OpenStringEnum<StatusBrowserStackAutomateRestSessionsApi>
 {
-    private Status1(string value) : base(value)
+    private StatusBrowserStackAutomateRestSessionsApi(string value) : base(value)
     {
     }
 
-    public static readonly Status1 Passed = new("passed");
+    public static readonly StatusBrowserStackAutomateRestSessionsApi Passed = new("passed");
 
-    public static readonly Status1 Failed = new("failed");
+    public static readonly StatusBrowserStackAutomateRestSessionsApi Failed = new("failed");
 
     public TResult Match<TResult>(Func<TResult> onPassed, Func<TResult> onFailed, Func<string, TResult> otherwise) =>
         this switch

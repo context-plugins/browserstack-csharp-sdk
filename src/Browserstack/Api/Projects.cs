@@ -31,7 +31,7 @@ public sealed class Projects
     }
 
     /// <summary>
-    /// deleteProject
+    /// Delete project
     /// </summary>
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
@@ -58,7 +58,7 @@ public sealed class Projects
             cancellationToken);
 
     /// <summary>
-    /// getProject
+    /// Get project details
     /// </summary>
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
@@ -82,7 +82,7 @@ public sealed class Projects
             cancellationToken);
 
     /// <summary>
-    /// getProjectBadgeKey
+    /// Get project status badge key
     /// </summary>
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
@@ -106,7 +106,7 @@ public sealed class Projects
             cancellationToken);
 
     /// <summary>
-    /// listProjects
+    /// List projects
     /// </summary>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
@@ -128,7 +128,7 @@ public sealed class Projects
             cancellationToken);
 
     /// <summary>
-    /// updateProject
+    /// Update project
     /// </summary>
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>

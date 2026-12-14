@@ -31,7 +31,7 @@ public sealed class Builds
     }
 
     /// <summary>
-    /// deleteBuild
+    /// Delete build
     /// </summary>
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
@@ -55,7 +55,7 @@ public sealed class Builds
             cancellationToken);
 
     /// <summary>
-    /// listBuilds
+    /// List recent builds
     /// </summary>
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
@@ -83,7 +83,7 @@ public sealed class Builds
             cancellationToken);
 
     /// <summary>
-    /// updateBuild
+    /// Update build
     /// </summary>
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>

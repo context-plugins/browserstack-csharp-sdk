@@ -66,6 +66,6 @@ Accessor: `client.Projects` · Source: `src/Browserstack/Api/Projects.cs` · 5 o
 | Type | Source |
 | --- | --- |
 | `UpdateProjectRequest` | `src/Browserstack/Requests/Projects/UpdateProjectRequest.cs` |
-| `AutomateBuildsJsonRequest` | `src/Browserstack/Models/AutomateBuildsJsonRequest.cs` |
+| `AutomateProjectsJsonRequest` | `src/Browserstack/Models/AutomateProjectsJsonRequest.cs` |
 | `Project` | `src/Browserstack/Models/Project.cs` |
 

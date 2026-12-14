@@ -9,5 +9,5 @@ public sealed record UpdateProjectRequest
 {
     public required int ProjectId { get; init; }
 
-    public required AutomateBuildsJsonRequest Body { get; init; }
+    public required AutomateProjectsJsonRequest Body { get; init; }
 }

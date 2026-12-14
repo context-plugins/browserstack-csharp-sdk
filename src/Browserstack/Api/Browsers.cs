@@ -28,7 +28,7 @@ public sealed class Browsers
     }
 
     /// <summary>
-    /// getBrowsers
+    /// Get supported browsers and devices
     /// </summary>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>

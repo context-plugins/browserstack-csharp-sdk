@@ -167,15 +167,15 @@ For code examples and error responses, see [API Reference](api-reference.md).
 
 ## Enums
 
-Every enum the spec declares is a sealed class with one `public static readonly` member per value (`Status1.Passed`), a JSON converter, and a `Match` that makes handling exhaustive: one `on{Member}` arm per known value, then `otherwise`, which receives the raw wire value the server sent when it is one this SDK does not declare.
+Every enum the spec declares is a sealed class with one `public static readonly` member per value (`StatusBrowserStackAutomateRestSessionsApi.Passed`), a JSON converter, and a `Match` that makes handling exhaustive: one `on{Member}` arm per known value, then `otherwise`, which receives the raw wire value the server sent when it is one this SDK does not declare.
 
 ```csharp
 var label = received.Match(onPassed: () => "Passed", onFailed: () => "Failed", otherwise: raw => $"undeclared ({raw})");
 ```
 
-Prefer named arguments as above. The arms are positional, in the order the spec lists its values, and a regenerated SDK that adds or moves a value changes the `Match` signature: a positional call site compiled against the old shape either stops compiling or, if the assembly is not rebuilt, throws `MissingMethodException` at the first call, and a reordered value can rebind a positional argument to a different member without any diagnostic. Treat an added or moved enum value as a breaking change of that enum. Code that must survive regeneration untouched compares instead of matching: `received == Status1.Passed` or `received.Is(rawValue)` against a raw wire value; neither reopens construction.
+Prefer named arguments as above. The arms are positional, in the order the spec lists its values, and a regenerated SDK that adds or moves a value changes the `Match` signature: a positional call site compiled against the old shape either stops compiling or, if the assembly is not rebuilt, throws `MissingMethodException` at the first call, and a reordered value can rebind a positional argument to a different member without any diagnostic. Treat an added or moved enum value as a breaking change of that enum. Code that must survive regeneration untouched compares instead of matching: `received == StatusBrowserStackAutomateRestSessionsApi.Passed` or `received.Is(rawValue)` against a raw wire value; neither reopens construction.
 
-A value the SDK does not declare still round-trips: `IsKnownValue()` tells you whether it is one of the generated members, and sending the instance back echoes the server's own casing. You cannot construct an undeclared value yourself — there is no public factory — so a typo cannot compile; resolve a raw value with `Status1.TryGetKnownValue("passed", out var known)`.
+A value the SDK does not declare still round-trips: `IsKnownValue()` tells you whether it is one of the generated members, and sending the instance back echoes the server's own casing. You cannot construct an undeclared value yourself — there is no public factory — so a typo cannot compile; resolve a raw value with `StatusBrowserStackAutomateRestSessionsApi.TryGetKnownValue("passed", out var known)`.
 
 A spec value whose name would collide with the enum's own name, with a member every enum inherits or generates (such as `Value`, `Match` or `IsKnownValue`), or with a member of `object` takes a `Member` suffix — a value `value` becomes `ValueMember` — and the other members keep their plain names.
 

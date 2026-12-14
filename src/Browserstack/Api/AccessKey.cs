@@ -29,7 +29,7 @@ public sealed class AccessKey
     }
 
     /// <summary>
-    /// recycleAccessKey
+    /// Recycle access key
     /// </summary>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>

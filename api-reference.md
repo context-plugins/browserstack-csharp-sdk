@@ -577,7 +577,7 @@ try
     var response = await client.Projects.UpdateProject(new UpdateProjectRequest
     {
         ProjectId = 1,
-        Body = new AutomateBuildsJsonRequest(),
+        Body = new AutomateProjectsJsonRequest(),
     });
     // TODO: Handle 'response' of type Project
 }
