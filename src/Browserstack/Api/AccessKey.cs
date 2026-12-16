@@ -52,4 +52,28 @@ public sealed class AccessKey
             _auth.BasicAuth,
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// Recycle access key
+    /// </summary>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="AutomateRecycleKeyJsonResponse"/> of <see cref="RawError"/> instance.</returns>
+    /// <remarks>
+    /// Generates a new access key, invalidating the old one.
+    /// </remarks>
+    public Task<ApiResult<AutomateRecycleKeyJsonResponse, RawError>> RecycleAccessKeyAsResult(RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/automate/recycle_key.json"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            EmptyBody.Instance,
+            JsonResponse.Create<AutomateRecycleKeyJsonResponse>(),
+            RawErrorResponse.Instance,
+            _auth.BasicAuth,
+            requestOptions,
+            cancellationToken);
 }

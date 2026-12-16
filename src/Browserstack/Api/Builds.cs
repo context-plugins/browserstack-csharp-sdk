@@ -55,6 +55,29 @@ public sealed class Builds
             cancellationToken);
 
     /// <summary>
+    /// Delete build
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="StatusMessage"/> of <see cref="RawError"/> instance.</returns>
+    public Task<ApiResult<StatusMessage, RawError>> DeleteBuildAsResult(DeleteBuildRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/automate/builds/{buildId}.json"),
+            [new TemplateParam("buildId", request.BuildId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<StatusMessage>(),
+            RawErrorResponse.Instance,
+            _auth.BasicAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List recent builds
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -83,6 +106,33 @@ public sealed class Builds
             cancellationToken);
 
     /// <summary>
+    /// List recent builds
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Build"/> of <see cref="RawError"/> instance.</returns>
+    public Task<ApiResult<IReadOnlyList<Build>, RawError>> ListBuildsAsResult(ListBuildsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/automate/builds.json"),
+            [],
+            [
+                new Param("limit", request.Limit),
+                new Param("offset", request.Offset),
+                new Param("status", request.Status),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<Build>>(),
+            RawErrorResponse.Instance,
+            _auth.BasicAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update build
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -94,6 +144,29 @@ public sealed class Builds
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/automate/builds/{buildId}.json"),
+            [new TemplateParam("buildId", request.BuildId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<Build>(),
+            RawErrorResponse.Instance,
+            _auth.BasicAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update build
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="Build"/> of <see cref="RawError"/> instance.</returns>
+    public Task<ApiResult<Build, RawError>> UpdateBuildAsResult(UpdateBuildRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/automate/builds/{buildId}.json"),
             [new TemplateParam("buildId", request.BuildId)],
             [],

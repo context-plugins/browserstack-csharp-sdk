@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -46,6 +46,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessKey.RecycleAccessKeyAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AutomateRecycleKeyJsonResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -54,6 +75,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[AutomateRecycleKeyJsonResponse](src/Browserstack/Models/AutomateRecycleKeyJsonResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Browserstack/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Browserstack/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AutomateRecycleKeyJsonResponse, RawError&gt;&gt; RecycleAccessKeyAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -103,6 +126,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Browsers.GetBrowsersAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<Browser>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -111,6 +155,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[Browser](src/Browserstack/Models/Browser.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/Browserstack/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Browserstack/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;Browser&gt;, RawError&gt;&gt; GetBrowsersAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -150,6 +196,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Builds.DeleteBuildAsResult(new DeleteBuildRequest { BuildId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StatusMessage
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -168,6 +235,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[StatusMessage](src/Browserstack/Models/StatusMessage.cs)</code>
 
 **OnError**: <code>[ApiException](src/Browserstack/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Browserstack/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StatusMessage, RawError&gt;&gt; DeleteBuildAsResult(DeleteBuildRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -203,6 +272,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Builds.ListBuildsAsResult(new ListBuildsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<Build>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -221,6 +311,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[Build](src/Browserstack/Models/Build.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/Browserstack/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Browserstack/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;Build&gt;, RawError&gt;&gt; ListBuildsAsResult(ListBuildsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -260,6 +352,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Builds.UpdateBuildAsResult(new UpdateBuildRequest
+{
+    BuildId = "some example string",
+    Body = new AutomateBuildsJsonRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Build
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -278,6 +395,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[Build](src/Browserstack/Models/Build.cs)</code>
 
 **OnError**: <code>[ApiException](src/Browserstack/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Browserstack/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Build, RawError&gt;&gt; UpdateBuildAsResult(UpdateBuildRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -327,6 +446,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PlanApi.GetPlanAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Plan
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -335,6 +475,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[Plan](src/Browserstack/Models/Plan.cs)</code>
 
 **OnError**: <code>[ApiException](src/Browserstack/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Browserstack/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Plan, RawError&gt;&gt; GetPlanAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -384,6 +526,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Projects.DeleteProjectAsResult(new DeleteProjectRequest { ProjectId = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StatusMessage
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -402,6 +565,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[StatusMessage](src/Browserstack/Models/StatusMessage.cs)</code>
 
 **OnError**: <code>[ApiException](src/Browserstack/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Browserstack/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StatusMessage, RawError&gt;&gt; DeleteProjectAsResult(DeleteProjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -437,6 +602,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Projects.GetProjectAsResult(new GetProjectRequest { ProjectId = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProjectDetail
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -455,6 +641,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ProjectDetail](src/Browserstack/Models/ProjectDetail.cs)</code>
 
 **OnError**: <code>[ApiException](src/Browserstack/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Browserstack/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProjectDetail, RawError&gt;&gt; GetProjectAsResult(GetProjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -490,6 +678,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Projects.GetProjectBadgeKeyAsResult(new GetProjectBadgeKeyRequest { ProjectId = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -508,6 +717,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/Browserstack/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Browserstack/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, RawError&gt;&gt; GetProjectBadgeKeyAsResult(GetProjectBadgeKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -543,6 +754,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Projects.ListProjectsAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<Project>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -551,6 +783,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[Project](src/Browserstack/Models/Project.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/Browserstack/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Browserstack/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;Project&gt;, RawError&gt;&gt; ListProjectsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -590,6 +824,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Projects.UpdateProjectAsResult(new UpdateProjectRequest
+{
+    ProjectId = 1,
+    Body = new AutomateProjectsJsonRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Project
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -608,6 +867,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[Project](src/Browserstack/Models/Project.cs)</code>
 
 **OnError**: <code>[ApiException](src/Browserstack/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Browserstack/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Project, RawError&gt;&gt; UpdateProjectAsResult(UpdateProjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -647,6 +908,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sessions.DeleteSessionAsResult(new DeleteSessionRequest
+{
+    SessionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StatusMessage
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -665,6 +950,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[StatusMessage](src/Browserstack/Models/StatusMessage.cs)</code>
 
 **OnError**: <code>[ApiException](src/Browserstack/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Browserstack/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StatusMessage, RawError&gt;&gt; DeleteSessionAsResult(DeleteSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -700,6 +987,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sessions.GetSessionAsResult(new GetSessionRequest { SessionId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Session
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -718,6 +1026,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[Session](src/Browserstack/Models/Session.cs)</code>
 
 **OnError**: <code>[ApiException](src/Browserstack/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Browserstack/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Session, RawError&gt;&gt; GetSessionAsResult(GetSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -756,6 +1066,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sessions.GetSessionConsoleLogsAsResult(new GetSessionConsoleLogsRequest
+{
+    SessionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -774,6 +1108,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/Browserstack/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Browserstack/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, RawError&gt;&gt; GetSessionConsoleLogsAsResult(GetSessionConsoleLogsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -812,6 +1148,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sessions.GetSessionLogsAsResult(new GetSessionLogsRequest
+{
+    SessionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -830,6 +1190,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/Browserstack/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Browserstack/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, RawError&gt;&gt; GetSessionLogsAsResult(GetSessionLogsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -868,6 +1230,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sessions.GetSessionNetworkLogsAsResult(new GetSessionNetworkLogsRequest
+{
+    SessionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -886,6 +1272,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Browserstack/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Browserstack/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, RawError&gt;&gt; GetSessionNetworkLogsAsResult(GetSessionNetworkLogsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -924,6 +1312,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sessions.ListBuildSessionsAsResult(new ListBuildSessionsRequest
+{
+    BuildId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<Session>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -942,6 +1354,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[Session](src/Browserstack/Models/Session.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/Browserstack/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Browserstack/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;Session&gt;, RawError&gt;&gt; ListBuildSessionsAsResult(ListBuildSessionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -981,6 +1395,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sessions.UpdateSessionAsResult(new UpdateSessionRequest
+{
+    SessionId = "some example string",
+    Body = new AutomateSessionsJsonRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Session
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -999,6 +1438,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[Session](src/Browserstack/Models/Session.cs)</code>
 
 **OnError**: <code>[ApiException](src/Browserstack/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Browserstack/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Session, RawError&gt;&gt; UpdateSessionAsResult(UpdateSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

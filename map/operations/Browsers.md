@@ -11,6 +11,7 @@ Accessor: `client.Browsers` · Source: `src/Browserstack/Api/Browsers.cs` · 1 o
 - **Auth**: `options.BasicAuth`
 - **Signature**: `GetBrowsers(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Browser>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Browser>, RawError>> GetBrowsersAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

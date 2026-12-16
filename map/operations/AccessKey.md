@@ -11,6 +11,7 @@ Accessor: `client.AccessKey` · Source: `src/Browserstack/Api/AccessKey.cs` · 1
 - **Auth**: `options.BasicAuth`
 - **Signature**: `RecycleAccessKey(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `AutomateRecycleKeyJsonResponse`
+- **Result**: `Task<ApiResult<AutomateRecycleKeyJsonResponse, RawError>> RecycleAccessKeyAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

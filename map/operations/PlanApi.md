@@ -11,6 +11,7 @@ Accessor: `client.PlanApi` · Source: `src/Browserstack/Api/PlanApi.cs` · 1 ope
 - **Auth**: `options.BasicAuth`
 - **Signature**: `GetPlan(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `Plan`
+- **Result**: `Task<ApiResult<Plan, RawError>> GetPlanAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

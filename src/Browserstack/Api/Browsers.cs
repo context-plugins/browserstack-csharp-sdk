@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Browserstack.Core;
 using Browserstack.Core.ErrorResponse;
 using Browserstack.Core.Exceptions;
+using Browserstack.Core.Models;
 using Browserstack.Core.Request;
 using Browserstack.Core.Response;
 using Browserstack.Models;
@@ -40,6 +41,30 @@ public sealed class Browsers
     public Task<IReadOnlyList<Browser>> GetBrowsers(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/automate/browsers.json"),
+            [],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<Browser>>(),
+            RawErrorResponse.Instance,
+            _auth.BasicAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get supported browsers and devices
+    /// </summary>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Browser"/> of <see cref="RawError"/> instance.</returns>
+    /// <remarks>
+    /// Returns the list of operating systems, browsers, and real mobile devices supported by Automate.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyList<Browser>, RawError>> GetBrowsersAsResult(RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/automate/browsers.json"),
             [],
             [],

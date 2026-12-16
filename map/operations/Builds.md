@@ -12,6 +12,7 @@ Accessor: `client.Builds` · Source: `src/Browserstack/Api/Builds.cs` · 3 opera
 - **Signature**: `DeleteBuild(DeleteBuildRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `BuildId`
 - **Returns**: `StatusMessage`
+- **Result**: `Task<ApiResult<StatusMessage, RawError>> DeleteBuildAsResult(DeleteBuildRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -25,6 +26,7 @@ Accessor: `client.Builds` · Source: `src/Browserstack/Api/Builds.cs` · 3 opera
 - **Signature**: `ListBuilds(ListBuildsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `limit` ← `Limit`, `offset` ← `Offset`, `status` ← `Status`
 - **Returns**: `IReadOnlyList<Build>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Build>, RawError>> ListBuildsAsResult(ListBuildsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -39,6 +41,7 @@ Accessor: `client.Builds` · Source: `src/Browserstack/Api/Builds.cs` · 3 opera
 - **Signature**: `UpdateBuild(UpdateBuildRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `BuildId`, `Body`
 - **Returns**: `Build`
+- **Result**: `Task<ApiResult<Build, RawError>> UpdateBuildAsResult(UpdateBuildRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

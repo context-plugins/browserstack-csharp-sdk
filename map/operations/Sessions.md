@@ -12,6 +12,7 @@ Accessor: `client.Sessions` · Source: `src/Browserstack/Api/Sessions.cs` · 7 o
 - **Signature**: `DeleteSession(DeleteSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SessionId`
 - **Returns**: `StatusMessage`
+- **Result**: `Task<ApiResult<StatusMessage, RawError>> DeleteSessionAsResult(DeleteSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -25,6 +26,7 @@ Accessor: `client.Sessions` · Source: `src/Browserstack/Api/Sessions.cs` · 7 o
 - **Signature**: `GetSession(GetSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SessionId`
 - **Returns**: `Session`
+- **Result**: `Task<ApiResult<Session, RawError>> GetSessionAsResult(GetSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -38,6 +40,7 @@ Accessor: `client.Sessions` · Source: `src/Browserstack/Api/Sessions.cs` · 7 o
 - **Signature**: `GetSessionConsoleLogs(GetSessionConsoleLogsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SessionId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, RawError>> GetSessionConsoleLogsAsResult(GetSessionConsoleLogsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -50,6 +53,7 @@ Accessor: `client.Sessions` · Source: `src/Browserstack/Api/Sessions.cs` · 7 o
 - **Signature**: `GetSessionLogs(GetSessionLogsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SessionId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, RawError>> GetSessionLogsAsResult(GetSessionLogsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -62,6 +66,7 @@ Accessor: `client.Sessions` · Source: `src/Browserstack/Api/Sessions.cs` · 7 o
 - **Signature**: `GetSessionNetworkLogs(GetSessionNetworkLogsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SessionId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, RawError>> GetSessionNetworkLogsAsResult(GetSessionNetworkLogsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -74,6 +79,7 @@ Accessor: `client.Sessions` · Source: `src/Browserstack/Api/Sessions.cs` · 7 o
 - **Signature**: `ListBuildSessions(ListBuildSessionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `BuildId`
 - **Returns**: `IReadOnlyList<Session>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Session>, RawError>> ListBuildSessionsAsResult(ListBuildSessionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -87,6 +93,7 @@ Accessor: `client.Sessions` · Source: `src/Browserstack/Api/Sessions.cs` · 7 o
 - **Signature**: `UpdateSession(UpdateSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SessionId`, `Body`
 - **Returns**: `Session`
+- **Result**: `Task<ApiResult<Session, RawError>> UpdateSessionAsResult(UpdateSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
